@@ -22,11 +22,11 @@ function getRoute() {
 }
 
 // ─── Polaroid card ────────────────────────────────────────────
-const CARD_W = 580;
-const CARD_H = 580;
+const CARD_W = Math.min(Math.round(window.innerWidth * 0.88), 480);
+const CARD_H = CARD_W;
 const MAX_VISIBLE = 5;
-const STEP_X = 16;   // each back card shifts right
-const STEP_Y = -13;  // each back card shifts up
+const STEP_X = Math.round(CARD_W * 0.06);
+const STEP_Y = -Math.round(CARD_W * 0.05);
 
 function PolaroidCard({ card, stackIdx, isTop, onAdvance }) {
   const touchStart = useRef(null);
@@ -113,6 +113,7 @@ function MemoryPage({ friendKey }) {
       display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center",
       padding: "2rem", userSelect: "none",
+      overflowX: "hidden",
     }}>
       {/* Header */}
       <header style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -155,8 +156,8 @@ function MemoryPage({ friendKey }) {
       {currentCard.caption && (
         <div style={{
           textAlign: "center",
-          maxWidth: "780px",
-          minWidth: "680px",
+          maxWidth: `${CARD_W}px`,
+          width: "100%",
           margin: "2rem auto 0",
         }}>
           <p style={{
